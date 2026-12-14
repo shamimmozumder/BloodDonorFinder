@@ -58,9 +58,6 @@ class DonorViewModel : ViewModel() {
     // Currently selected filters
     private var activeFilterCriteria: FilterCriteria? = null
 
-    // Keep your actual existing Authorization value here
-    private val authorization = "Bearer **Your Real API KEY**"
-
     init {
         loadNextPage()
         loadResources()
@@ -72,9 +69,9 @@ class DonorViewModel : ViewModel() {
             try {
                 Log.d("RESOURCE_API", "Resources API request started")
 
-                val response = RetrofitInstance.api.getBloodFinderResources(
-                    authorization = authorization
-                )
+                // Authorization is automatically added by OkHttp Interceptor
+                val response =
+                    RetrofitInstance.api.getBloodFinderResources()
 
                 _resources.value = response
 
@@ -251,9 +248,9 @@ class DonorViewModel : ViewModel() {
                         "Parallel request started: Page $page"
                     )
 
+                    // Authorization is automatically added by Interceptor
                     val response = RetrofitInstance.api.getDonors(
-                        page = page,
-                        authorization = authorization
+                        page = page
                     )
 
                     Log.d(
@@ -348,9 +345,9 @@ class DonorViewModel : ViewModel() {
 
             Log.d("DONOR_API", "Loading Page: $page")
 
+            // Authorization is automatically added by Interceptor
             val response = RetrofitInstance.api.getDonors(
-                page = page,
-                authorization = authorization
+                page = page
             )
 
             Log.d("DONOR_API", "API CODE: ${response.code}")
